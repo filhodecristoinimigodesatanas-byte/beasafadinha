@@ -1,6 +1,6 @@
 /*
- * Conteúdo do site em um só lugar: nome, textos e fotos.
- * Trocar o nome ou adicionar uma foto aqui atualiza o site inteiro.
+ * Conteúdo do site em um só lugar: nome, textos, preço e fotos.
+ * Trocar o nome, o preço ou adicionar uma foto aqui atualiza o site inteiro.
  */
 
 export type Photo = {
@@ -8,6 +8,15 @@ export type Photo = {
   src: string;
   /** Descrição da foto para quem usa leitor de tela. */
   alt: string;
+};
+
+export type Price = {
+  /** Valor enviado ao PayPal, sempre com duas casas decimais. */
+  value: string;
+  /** Moeda enviada ao PayPal. */
+  currency: string;
+  /** Como o preço aparece na tela. */
+  label: string;
 };
 
 export type Site = {
@@ -19,6 +28,7 @@ export type Site = {
   tagline: string;
   intro: string;
   email: string;
+  price: Price;
   photos: Photo[];
 };
 
@@ -29,7 +39,12 @@ export const site: Site = {
   city: "São Paulo, Brasil",
   tagline: "Rosas em foco.",
   intro:
-    "a beleza da minha rosinha esta onde seus olhos podem ver, mais seus olhos so podem ver se pagar\narte estimada em valores que compensa a arte ",
+    "a beleza da minha rosinha esta onde seus olhos podem ver, mais seus olhos so podem ver se pagar\narte estimada em valores que compensa a arte ",
   email: "contato@beapereira.com.br",
+  price: {
+    value: "50.00",
+    currency: "BRL",
+    label: "R$ 50,00",
+  },
   photos: [],
 };

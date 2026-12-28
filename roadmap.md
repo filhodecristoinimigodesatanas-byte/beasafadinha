@@ -9,7 +9,9 @@
 
 ## Pagamento das fotografias florais
 - [x] Conectar o PayPal em ambiente de teste.
-- [ ] Confirmar o preço da fotografia ou do pacote (aguarda resposta do usuário).
+- [x] Confirmar o preço: R$ 50,00 (resposta do usuário).
+- [x] Adicionar a compra na página /fotos: criação e confirmação do pagamento no servidor.
+- [ ] Testar uma compra completa no ambiente de teste.
 - [ ] Receber os arquivos reais que serão entregues ao comprador (aguarda o usuário).
-- [ ] Adicionar a compra e a entrega após confirmação do pagamento (aguarda preço e arquivos).
-- [ ] Testar uma compra completa e conectar o PayPal para pagamentos reais antes de disponibilizar a venda.
+- [ ] Conectar o PayPal para pagamentos reais antes de disponibilizar a venda.
+- [ ] Guardar um registro das vendas (precisa de um banco de dados; ainda não decidido).
