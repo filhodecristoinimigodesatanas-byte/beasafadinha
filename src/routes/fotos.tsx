@@ -54,6 +54,13 @@ function Fotos() {
 
         <Reveal>
           <div className="mt-14 max-w-md border border-border/70 bg-card/50 p-8">
+            <div className="mb-8 border border-border/70 bg-ivory p-4">
+              <img
+                src={site.cover.src}
+                alt={site.cover.alt}
+                className="mx-auto h-60 w-auto object-contain"
+              />
+            </div>
             <p className="eyebrow text-primary">Pacote de fotografias</p>
             <p className="text-display mt-3 text-5xl leading-none">{site.price.label}</p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

@@ -6,6 +6,7 @@
 - [x] Manter o estilo visual e a navegação simples.
 - [x] Conferir no navegador o Início, a galeria, os títulos e a visualização no celular; 2 testes passaram.
 - [ ] Receber as fotografias reais das rosas (aguarda o usuário).
+- [x] Colocar a imagem enviada pela usuária como capa do pacote na página /fotos.
 
 ## Pagamento das fotografias florais
 - [x] Conectar o PayPal em ambiente de teste.

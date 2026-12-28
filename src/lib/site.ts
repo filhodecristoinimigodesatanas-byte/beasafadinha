@@ -3,6 +3,8 @@
  * Trocar o nome, o preço ou adicionar uma foto aqui atualiza o site inteiro.
  */
 
+import florCover from "@/assets/flor-rosinha.png.asset.json";
+
 export type Photo = {
   /** Caminho ou endereço da foto. */
   src: string;
@@ -29,6 +31,8 @@ export type Site = {
   intro: string;
   email: string;
   price: Price;
+  /** Imagem de capa do pacote de fotografias. */
+  cover: Photo;
   photos: Photo[];
 };
 
@@ -45,6 +49,10 @@ export const site: Site = {
     value: "50.00",
     currency: "BRL",
     label: "R$ 50,00",
+  },
+  cover: {
+    src: florCover.url,
+    alt: "Flor rosa em destaque, capa do pacote de fotografias",
   },
   photos: [],
 };
