@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CreditCard, LockKeyhole } from "lucide-react";
 
-import { PayPalPurchase } from "@/components/site/PayPalPurchase";
+import { PaddlePurchase } from "@/components/site/PaddlePurchase";
 import { Reveal } from "@/components/site/Reveal";
 import { site } from "@/lib/site";
 
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/fotos")({
       {
         name: "description",
         content:
-          "Fotografias florais de Bea Pereira: rosas da horta, pétalas, cores e detalhes naturais. Pacote de fotografias por R$ 50,00 com pagamento pelo PayPal.",
+          "Fotografias florais de Bea Pereira: rosas da horta, pétalas, cores e detalhes naturais. Pacote de fotografias por R$ 50,00 com pagamento único.",
       },
       { property: "og:title", content: "Fotografias de rosas — Bea Pereira" },
       {
@@ -67,7 +67,7 @@ function Fotos() {
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Pagamento único pelo PayPal. Não é assinatura: você paga uma vez e o pacote é seu.
+                Pagamento único. Não é assinatura: você paga uma vez e o pacote é seu.
               </p>
 
               <div className="mt-5 border border-primary/25 bg-background/70 p-4 sm:p-5">
@@ -77,15 +77,15 @@ function Fotos() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-medium">Escolha como pagar</p>
-                    <p className="mt-1 text-xs text-muted-foreground">PayPal ou cartão de débito/crédito</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Pagamento online, sem assinatura</p>
                   </div>
                 </div>
 
-                <PayPalPurchase />
+                <PaddlePurchase />
 
                 <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                   <LockKeyhole className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
-                  O pagamento é processado pelo PayPal e confirmado aqui.
+                  Você verá a confirmação depois de concluir o pagamento.
                 </p>
               </div>
             </div>

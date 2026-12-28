@@ -13,9 +13,9 @@ export type Photo = {
 };
 
 export type Price = {
-  /** Valor enviado ao PayPal, sempre com duas casas decimais. */
+  /** Valor da venda, sempre com duas casas decimais. */
   value: string;
-  /** Moeda enviada ao PayPal. */
+  /** Moeda da venda. */
   currency: string;
   /** Como o preço aparece na tela. */
   label: string;
@@ -31,6 +31,8 @@ export type Site = {
   intro: string;
   email: string;
   price: Price;
+  /** Identificador do preço no provedor de pagamentos. */
+  priceId: string;
   /** Imagem de capa do pacote de fotografias. */
   cover: Photo;
   photos: Photo[];
@@ -50,6 +52,7 @@ export const site: Site = {
     currency: "BRL",
     label: "R$ 50,00",
   },
+  priceId: "pacote_fotografias_florais_unico",
   cover: {
     src: florCover.url,
     alt: "Flor rosa em destaque, capa do pacote de fotografias",
