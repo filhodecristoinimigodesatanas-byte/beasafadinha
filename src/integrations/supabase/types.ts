@@ -14,6 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
+      mercado_pago_orders: {
+        Row: {
+          access_token: string
+          access_until: string | null
+          amount: number
+          created_at: string
+          currency: string
+          email: string
+          id: string
+          mp_payment_id: string | null
+          order_type: string
+          preference_id: string | null
+          price_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token: string
+          access_until?: string | null
+          amount: number
+          created_at?: string
+          currency: string
+          email: string
+          id?: string
+          mp_payment_id?: string | null
+          order_type?: string
+          preference_id?: string | null
+          price_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          access_until?: string | null
+          amount?: number
+          created_at?: string
+          currency?: string
+          email?: string
+          id?: string
+          mp_payment_id?: string | null
+          order_type?: string
+          preference_id?: string | null
+          price_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       photo_files: {
         Row: {
           bucket_id: string

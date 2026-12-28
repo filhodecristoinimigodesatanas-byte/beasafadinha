@@ -3,118 +3,47 @@ import { z } from "zod";
 
 import { hasActiveAccess } from "@/lib/access-rules";
 
-export const resolvePaddlePrice = createServerFn({ method: "GET" })
+export const createMercadoPagoCheckout = createServerFn({ method: "POST" })
   .inputValidator((data) =>
     z
       .object({
-        priceId: z.string().min(1),
-        environment: z.enum(["sandbox", "live"]),
+        kind: z.enum(["purchase", "subscription"]),
+        email: z.string().email(),
+        token: z.string().min(1),
+        origin: z.string().min(1),
       })
       .parse(data),
   )
   .handler(async ({ data }) => {
-    const { gatewayFetch } = await import("@/lib/paddle.server");
-    const response = await gatewayFetch(
-      data.environment,
-      `/prices?external_id=${encodeURIComponent(data.priceId)}`,
-    );
+    const { createMercadoPagoOrder } = await import("@/lib/mercadopago-orders.server");
 
-    if (!response.ok) {
-      const errorBody = await response.text();
-      console.error(`Payments request failed [${response.status}]: ${errorBody}`);
-      throw new Error(`Provider request failed [${response.status}]: ${errorBody}`);
+    try {
+      return await createMercadoPagoOrder(data);
+    } catch (error) {
+      console.error(error);
+      throw new Error("Não foi possível abrir o Mercado Pago. Tente novamente.");
     }
-
-    const result = (await response.json()) as { data?: Array<{ id?: string }> };
-    const priceId = result.data?.[0]?.id;
-    if (!priceId) {
-      throw new Error("Price not found");
-    }
-
-    return priceId;
   });
 
-type PaddleTransaction = {
-  id?: string;
-  status?: string;
-  subscription_id?: string | null;
-  custom_data?: Record<string, unknown> | null;
-  items?: Array<{ price?: { import_meta?: { external_id?: string } | null } | null } | null>;
+export type MercadoPagoConfirmation = {
+  confirmed: boolean;
+  accessUntil: string | null;
+  orderType: "purchase" | "subscription" | null;
 };
 
-function readCustomString(transaction: PaddleTransaction, key: string): string {
-  const value = transaction.custom_data?.[key];
-  return typeof value === "string" ? value.trim() : "";
-}
-
-/**
- * Confirma no provedor que o pagamento foi concluído e guarda o acesso.
- * O código de acesso vem do navegador, mas só é aceito se o provedor confirmar
- * que o pagamento existe, está concluído e carries o mesmo código.
- */
-export const confirmPaddlePayment = createServerFn({ method: "POST" })
+export const confirmMercadoPagoOrder = createServerFn({ method: "POST" })
   .inputValidator((data) =>
-    z
-      .object({
-        transactionId: z.string().min(1),
-        token: z.string().min(1),
-        environment: z.enum(["sandbox", "live"]),
-      })
-      .parse(data),
+    z.object({ orderId: z.string().min(1), token: z.string().min(1) }).parse(data),
   )
-  .handler(async ({ data }) => {
-    const { gatewayFetch } = await import("@/lib/paddle.server");
-    const response = await gatewayFetch(data.environment, `/transactions/${encodeURIComponent(data.transactionId)}`);
+  .handler(async ({ data }): Promise<MercadoPagoConfirmation> => {
+    const { confirmMercadoPagoOrder: confirmOrder } = await import("@/lib/mercadopago-orders.server");
 
-    if (!response.ok) {
-      const errorBody = await response.text();
-      console.error(`Payments request failed [${response.status}]: ${errorBody}`);
-      throw new Error("Não foi possível confirmar o pagamento.");
+    try {
+      return await confirmOrder(data.orderId, data.token);
+    } catch (error) {
+      console.error(error);
+      return { confirmed: false, accessUntil: null, orderType: null };
     }
-
-    const result = (await response.json()) as { data?: PaddleTransaction };
-    const transaction = result.data;
-
-    if (!transaction || transaction.status !== "completed") {
-      throw new Error("O pagamento ainda não foi concluído.");
-    }
-
-    if (readCustomString(transaction, "token") !== data.token) {
-      throw new Error("O código de acesso não confere com este pagamento.");
-    }
-
-    const email = readCustomString(transaction, "email").toLowerCase();
-    const priceId = transaction.items?.[0]?.price?.import_meta?.external_id ?? "";
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    if (transaction.subscription_id) {
-      await supabaseAdmin.from("subscriptions").upsert(
-        {
-          access_token: data.token,
-          email,
-          paddle_subscription_id: transaction.subscription_id,
-          price_id: priceId,
-          status: "active",
-          environment: data.environment,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "paddle_subscription_id" },
-      );
-    } else {
-      await supabaseAdmin.from("purchases").upsert(
-        {
-          access_token: data.token,
-          email,
-          paddle_transaction_id: transaction.id ?? data.transactionId,
-          price_id: priceId,
-          environment: data.environment,
-          status: "completed",
-        },
-        { onConflict: "paddle_transaction_id" },
-      );
-    }
-
-    return { confirmed: true };
   });
 
 export type DownloadItem = { title: string; url: string };
@@ -132,6 +61,7 @@ export const getPhotoAccess = createServerFn({ method: "POST" })
       .from("purchases")
       .select("id")
       .eq("access_token", data.token)
+      .eq("status", "completed")
       .limit(1);
 
     const { data: subscriptions } = await supabaseAdmin
@@ -140,7 +70,27 @@ export const getPhotoAccess = createServerFn({ method: "POST" })
       .eq("access_token", data.token)
       .in("status", ["active", "trialing"]);
 
-    if (!hasActiveAccess(purchases ?? [], subscriptions ?? [])) {
+    const { data: mercadoPagoOrders } = await supabaseAdmin
+      .from("mercado_pago_orders")
+      .select("id, order_type, access_until")
+      .eq("access_token", data.token)
+      .eq("status", "paid");
+
+    const mercadoPagoPurchases = (mercadoPagoOrders ?? []).flatMap((order) =>
+      order.order_type === "purchase" ? [{ id: order.id }] : [],
+    );
+    const mercadoPagoSubscriptions = (mercadoPagoOrders ?? []).flatMap((order) =>
+      order.order_type === "subscription" && order.access_until
+        ? [{ id: order.id, current_period_end: order.access_until }]
+        : [],
+    );
+
+    const hasAccess = hasActiveAccess(
+      [...(purchases ?? []), ...mercadoPagoPurchases],
+      [...(subscriptions ?? []), ...mercadoPagoSubscriptions],
+    );
+
+    if (!hasAccess) {
       return { items: [] };
     }
 
