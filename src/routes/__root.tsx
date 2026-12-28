@@ -79,18 +79,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bea Pereira 🔞 — Fotografia autoral e editorial" },
+      { title: "Bea Pereira — Fotografia autoral e editorial" },
       {
         name: "description",
         content:
-          "Site oficial da modelo Bea Pereira: ensaios editoriais, retratos em luz baixa e bastidores das produções. Conteúdo para maiores de 18 anos.",
+          "Site oficial da modelo Bea Pereira: ensaios editoriais, retratos e bastidores das produções.",
       },
       { name: "author", content: "Bea Pereira" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Bea Pereira 🔞" },
+      { property: "og:title", content: "Bea Pereira — Fotografia autoral e editorial" },
       {
         property: "og:description",
-        content: "Fotografia autoral, editorial e intimista. Somente para maiores de 18 anos.",
+        content: "Fotografia autoral, editorial e bastidores das produções.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },

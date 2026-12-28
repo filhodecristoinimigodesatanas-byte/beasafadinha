@@ -12,7 +12,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <span className="text-display text-2xl tracking-tight transition-colors group-hover:text-primary sm:text-3xl">
               {site.name}
             </span>
-            <span className="text-sm" role="img" aria-label="Maiores de dezoito anos">🔞</span>
           </Link>
           <nav aria-label="Navegação principal">
             <Link to="/" className="eyebrow text-primary">Início</Link>
