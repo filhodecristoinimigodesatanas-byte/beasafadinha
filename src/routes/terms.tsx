@@ -9,7 +9,7 @@ export const Route = createFileRoute("/terms")({
       { title: "Termos e condições — Bea Pereira" },
       {
         name: "description",
-        content: "Termos e condições da bea para a compra e a assinatura de fotografias florais digitais.",
+        content: "Termos e condições de Bea Pereira para a compra e a assinatura de fotografias florais digitais.",
       },
       { property: "og:title", content: "Termos e condições — Bea Pereira" },
       {
@@ -32,15 +32,16 @@ function TermsPage() {
     >
       <LegalSection title="Vendedora e aceitação">
         <p>
-          Estes Termos e Condições são celebrados entre você e <strong className="text-foreground">bea</strong>,
-          responsável pela venda das fotografias florais digitais apresentadas neste site. Ao continuar usando o
-          site, comprar o pacote ou assinar o plano mensal, você concorda com estes termos.
+          Estes Termos e Condições são celebrados entre você e{" "}
+          <strong className="text-foreground">Bea Pereira</strong>, vendedora responsável pela oferta e pela venda
+          das fotografias florais digitais apresentadas neste site. Ao continuar usando o site, comprar o pacote ou
+          assinar o plano mensal, você celebra um contrato com Bea Pereira e concorda com estes termos.
         </p>
       </LegalSection>
 
       <LegalSection title="Produto, preços e acesso">
         <p>
-          A bea oferece um pacote avulso de fotografias florais digitais por {site.price.label} e uma assinatura
+          Bea Pereira oferece um pacote avulso de fotografias florais digitais por {site.price.label} e uma assinatura
           por {site.subscription.label} {site.subscription.interval}.
         </p>
         <p>
@@ -82,7 +83,7 @@ function TermsPage() {
 
       <LegalSection title="Propriedade intelectual">
         <p>
-          A bea mantém a titularidade do site, das fotografias, da marca e dos materiais apresentados. A compra ou
+          Bea Pereira mantém a titularidade do site, das fotografias, da marca e dos materiais apresentados. A compra ou
           a assinatura não transfere direitos autorais; ela concede somente a licença de uso descrita nestes termos.
         </p>
       </LegalSection>

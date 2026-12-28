@@ -9,12 +9,12 @@ export const Route = createFileRoute("/refund-policy")({
       { title: "Política de reembolso — Bea Pereira" },
       {
         name: "description",
-        content: "Como pedir reembolso da compra ou da assinatura de fotografias florais da bea em até 30 dias.",
+        content: "Como pedir reembolso da compra ou da assinatura de fotografias florais de Bea Pereira em até 30 dias.",
       },
       { property: "og:title", content: "Política de reembolso — Bea Pereira" },
       {
         property: "og:description",
-        content: "Prazo de 30 dias e instruções para solicitar reembolso à Paddle ou à bea.",
+        content: "Prazo de 30 dias e instruções para solicitar reembolso à Paddle ou a Bea Pereira.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

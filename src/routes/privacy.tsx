@@ -9,7 +9,7 @@ export const Route = createFileRoute("/privacy")({
       { title: "Aviso de privacidade — Bea Pereira" },
       {
         name: "description",
-        content: "Como a bea coleta, usa, compartilha e protege dados pessoais na venda de fotografias florais.",
+        content: "Como Bea Pereira coleta, usa, compartilha e protege dados pessoais na venda de fotografias florais.",
       },
       { property: "og:title", content: "Aviso de privacidade — Bea Pereira" },
       {
@@ -32,7 +32,7 @@ function PrivacyPage() {
     >
       <LegalSection title="Quem controla os dados">
         <p>
-          <strong className="text-foreground">bea</strong> é a controladora dos dados pessoais tratados para
+          <strong className="text-foreground">Bea Pereira</strong> é a controladora dos dados pessoais tratados para
           apresentar, vender e entregar as fotografias florais digitais deste site. Para assuntos de privacidade,
           escreva para{" "}
           <a href={`mailto:${site.email}`} className="text-primary underline underline-offset-4">
