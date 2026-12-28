@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CreditCard, LockKeyhole } from "lucide-react";
 
 import { PayPalPurchase } from "@/components/site/PayPalPurchase";
 import { Reveal } from "@/components/site/Reveal";
@@ -29,19 +30,76 @@ export const Route = createFileRoute("/fotos")({
 function Fotos() {
   return (
     <section className="stage-glow relative overflow-hidden">
-      <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
         <Reveal>
           <p className="eyebrow text-primary">{site.name}</p>
-          <h1 className="text-display mt-5 text-5xl leading-[0.98] sm:text-6xl">Fotografias de rosas</h1>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
-            Uma coleção dedicada às rosas da minha horta, com foco nas pétalas, nas cores e na beleza natural das flores.
-          </p>
+          <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="text-display text-4xl leading-[0.98] sm:text-5xl">Fotografias de rosas</h1>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Uma coleção dedicada às rosas da minha horta, com foco nas pétalas, nas cores e na beleza natural das flores.
+              </p>
+            </div>
+            <p className="shrink-0 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              Compra única · Sem assinatura
+            </p>
+          </div>
+        </Reveal>
 
-          {site.photos.length === 0 ? (
+        <Reveal className="mt-6" delay={80}>
+          <div className="grid overflow-hidden border border-primary/25 bg-card/70 shadow-2xl shadow-wine-deep/20 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <div className="order-2 flex min-h-64 items-center justify-center border-t border-border/70 bg-ivory p-6 md:order-1 md:border-r md:border-t-0">
+              <img
+                src={site.cover.src}
+                alt={site.cover.alt}
+                className="h-56 w-auto object-contain sm:h-64"
+                fetchPriority="high"
+              />
+            </div>
+
+            <div className="order-1 p-6 sm:p-8 md:order-2 md:p-6 lg:p-10">
+              <div className="flex flex-wrap items-start justify-between gap-4 md:flex-nowrap md:items-center">
+                <div>
+                  <p className="eyebrow text-primary">Pacote de fotografias</p>
+                  <h2 className="text-display mt-3 text-2xl lg:text-3xl">Compre a coleção</h2>
+                </div>
+                <p className="text-display shrink-0 text-3xl leading-none text-primary lg:text-4xl">{site.price.label}</p>
+              </div>
+
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Pagamento único pelo PayPal. Não é assinatura: você paga uma vez e o pacote é seu.
+              </p>
+
+              <div className="mt-5 border border-primary/25 bg-background/70 p-4 sm:p-5">
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <CreditCard className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">Escolha como pagar</p>
+                    <p className="mt-1 text-xs text-muted-foreground">PayPal ou cartão de débito/crédito</p>
+                  </div>
+                </div>
+
+                <PayPalPurchase />
+
+                <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                  <LockKeyhole className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                  O pagamento é processado pelo PayPal e confirmado aqui.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {site.photos.length === 0 ? (
+          <Reveal>
             <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
               As fotografias de rosas ainda não foram publicadas. Elas serão entregues após a confirmação do pagamento.
             </p>
-          ) : (
+          </Reveal>
+        ) : (
+          <Reveal>
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {site.photos.map((photo) => (
                 <li key={photo.src} className="border border-border/70 bg-card/50">
@@ -49,34 +107,13 @@ function Fotos() {
                 </li>
               ))}
             </ul>
-          )}
-        </Reveal>
-
-        <Reveal>
-          <div className="mt-14 max-w-md border border-border/70 bg-card/50 p-8">
-            <div className="mb-8 border border-border/70 bg-ivory p-4">
-              <img
-                src={site.cover.src}
-                alt={site.cover.alt}
-                className="mx-auto h-60 w-auto object-contain"
-              />
-            </div>
-            <p className="eyebrow text-primary">Pacote de fotografias</p>
-            <p className="text-display mt-3 text-5xl leading-none">{site.price.label}</p>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Pagamento único pelo PayPal. Não é assinatura: você paga uma vez e o pacote é seu.
-            </p>
-
-            <div className="mt-8">
-              <PayPalPurchase />
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        )}
 
         <Reveal>
           <Link
             to="/"
-            className="mt-12 inline-flex items-center justify-center border border-border px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+            className="mt-8 inline-flex items-center justify-center border border-border px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
           >
             Voltar ao início
           </Link>

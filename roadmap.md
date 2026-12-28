@@ -12,6 +12,7 @@
 - [x] Conectar o PayPal em ambiente de teste.
 - [x] Confirmar o preço: R$ 50,00 (resposta do usuário).
 - [x] Adicionar a compra na página /fotos: criação e confirmação do pagamento no servidor.
+- [x] Destacar a compra no topo do produto, com painel visual e botões do PayPal mais elegantes.
 - [ ] Testar uma compra completa no ambiente de teste.
 - [ ] Receber os arquivos reais que serão entregues ao comprador (aguarda o usuário).
 - [ ] Conectar o PayPal para pagamentos reais antes de disponibilizar a venda.

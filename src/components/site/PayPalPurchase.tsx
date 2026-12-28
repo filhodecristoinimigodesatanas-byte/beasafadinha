@@ -1,10 +1,19 @@
 import { useServerFn } from "@tanstack/react-start";
+import { CheckCircle2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { capturePaypalOrderFn, createPaypalOrderFn } from "@/lib/paypal.functions";
 import { site } from "@/lib/site";
 
 type PaypalButtonsOptions = {
+  style: {
+    layout: "vertical";
+    color: "gold";
+    shape: "pill";
+    label: "paypal";
+    height: number;
+    tagline: false;
+  };
   createOrder: () => Promise<string>;
   onApprove: (data: { orderID: string }) => Promise<void>;
   onError: (error: unknown) => void;
@@ -82,6 +91,14 @@ export function PayPalPurchase() {
 
         sdk
           .Buttons({
+            style: {
+              layout: "vertical",
+              color: "gold",
+              shape: "pill",
+              label: "paypal",
+              height: 48,
+              tagline: false,
+            },
             createOrder: async () => {
               const { orderId } = await createOrder();
               return orderId;
@@ -123,25 +140,31 @@ export function PayPalPurchase() {
 
   if (status === "paid") {
     return (
-      <div className="border border-primary/40 bg-primary/10 p-6" role="status">
-        <p className="eyebrow text-primary">Pagamento confirmado</p>
-        <p className="mt-3 text-sm leading-relaxed text-foreground">
-          Sua compra foi concluída. Escreva para {site.email} para receber as fotografias.
-        </p>
+      <div className="border border-primary/40 bg-primary/10 p-5" role="status">
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            <p className="eyebrow text-primary">Pagamento confirmado</p>
+            <p className="mt-3 text-sm leading-relaxed text-foreground">
+              Sua compra foi concluída. Escreva para {site.email} para receber as fotografias.
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="space-y-3" aria-busy={status === "loading"} data-testid="paypal-purchase">
       <div ref={containerRef} />
       {status === "loading" ? (
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          Carregando o pagamento...
-        </p>
+        <div className="space-y-3" aria-live="polite">
+          <div className="h-12 animate-pulse rounded-full bg-muted" aria-hidden="true" />
+          <p className="text-center text-xs text-muted-foreground">Carregando as opções de pagamento...</p>
+        </div>
       ) : null}
       {status === "error" ? (
-        <p className="text-sm text-muted-foreground" aria-live="polite">
+        <p className="border border-destructive/40 bg-destructive/10 p-4 text-sm text-foreground" aria-live="polite">
           {message}
         </p>
       ) : null}
