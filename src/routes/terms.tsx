@@ -30,6 +30,19 @@ function TermsPage() {
       title="Termos e condições"
       intro="Estes termos explicam as condições para usar este site e comprar ou assinar as fotografias florais digitais. Última atualização: 28 de dezembro de 2026."
     >
+      <LegalSection title="Identificação da vendedora">
+        <p>
+          Este site é operado por{" "}
+          <strong className="text-foreground">Bea Pereira</strong>, vendedora e responsável legal pela oferta, pela
+          venda e pela entrega das fotografias florais digitais apresentadas aqui.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+          <li>Nome da vendedora: Bea Pereira</li>
+          <li>Contato: {site.email}</li>
+          <li>Local: {site.city}</li>
+        </ul>
+      </LegalSection>
+
       <LegalSection title="Vendedora e aceitação">
         <p>
           Estes Termos e Condições são celebrados entre você e{" "}
