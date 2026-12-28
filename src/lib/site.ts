@@ -29,7 +29,7 @@ export const site: Site = {
   city: "São Paulo, Brasil",
   tagline: "Rosas em foco.",
   intro:
-    "A beleza das rosas da minha horta em fotografias: pétalas, cores e detalhes vistos de perto. Um espaço dedicado às flores e à venda de fotografias florais.",
+    "a beleza da minha rosinha esta onde seus olhos podem ver, mais seus olhos so podem ver se pagar\narte estimada em valores que compensa a arte ",
   email: "contato@beapereira.com.br",
   photos: [],
 };

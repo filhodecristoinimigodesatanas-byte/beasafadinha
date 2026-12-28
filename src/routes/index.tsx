@@ -31,11 +31,11 @@ function Index() {
       <div className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <Reveal>
           <p className="eyebrow text-primary">
-            {site.name} · {site.role}
+            BEA PEREIRA 
           </p>
           <h1 className="text-display mt-6 text-5xl leading-[0.98] sm:text-7xl">
-            Rosas
-            <span className="block text-primary">em foco.</span>
+            Fotos da
+            <span className="block text-primary">Rosinha 🌸</span>
           </h1>
           <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             {site.intro}
@@ -44,7 +44,7 @@ function Index() {
             to="/fotos"
             className="mt-10 inline-flex items-center justify-center bg-primary px-9 py-4 text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Fotos de rosas
+            FOTOS DA MINHA FLORZINHA 
           </Link>
         </Reveal>
       </div>
