@@ -26,3 +26,9 @@
 - [x] Registrar assinaturas e manter o acesso enquanto o período pago estiver ativo.
 - [ ] Testar uma compra completa no ambiente de teste.
 - [ ] Receber as fotografias reais que serão entregues ao comprador (aguarda o usuário).
+
+## Preparação pública para pagamentos
+- [x] Criar página pública de preços com o pacote e a assinatura.
+- [x] Criar Termos e Condições com a identificação da bea e a Paddle como Merchant of Record.
+- [x] Criar Aviso de Privacidade e Política de Reembolso de 30 dias.
+- [x] Ligar preços e páginas legais no cabeçalho e no rodapé de todas as páginas.

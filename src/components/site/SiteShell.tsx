@@ -13,12 +13,27 @@ export function SiteShell({ children }: { children: ReactNode }) {
               {site.name}
             </span>
           </Link>
-          <nav aria-label="Navegação principal">
+          <nav aria-label="Navegação principal" className="flex items-center gap-5">
             <Link to="/" className="eyebrow text-primary">Início</Link>
+            <Link to="/pricing" className="eyebrow text-muted-foreground transition-colors hover:text-primary">
+              Preços
+            </Link>
           </nav>
         </div>
       </header>
       <main className="flex-1">{children}</main>
+      <footer className="border-t border-border/60 bg-background/80">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-xs text-muted-foreground">© 2026 bea · Fotografia floral</p>
+          <nav aria-label="Links legais e de compra" className="flex flex-wrap gap-x-5 gap-y-3">
+            <Link to="/fotos" className="text-xs text-muted-foreground transition-colors hover:text-primary">Fotos</Link>
+            <Link to="/pricing" className="text-xs text-muted-foreground transition-colors hover:text-primary">Preços</Link>
+            <Link to="/terms" className="text-xs text-muted-foreground transition-colors hover:text-primary">Termos e condições</Link>
+            <Link to="/privacy" className="text-xs text-muted-foreground transition-colors hover:text-primary">Privacidade</Link>
+            <Link to="/refund-policy" className="text-xs text-muted-foreground transition-colors hover:text-primary">Reembolso</Link>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }
