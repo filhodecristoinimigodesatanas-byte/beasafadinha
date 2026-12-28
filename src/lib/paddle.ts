@@ -2,6 +2,8 @@ import { resolvePaddlePrice } from "@/lib/payments.functions";
 
 const clientToken = import.meta.env["VITE_PAYMENTS_CLIENT_TOKEN"] as string | undefined;
 
+export type PaddleCheckoutEvent = { name: string; data?: { transaction_id?: string } };
+
 type PaddleCheckoutOptions = {
   items: Array<{ priceId: string; quantity: number }>;
   customer?: { email: string };
@@ -16,7 +18,7 @@ type PaddleCheckoutOptions = {
 
 type PaddleSdk = {
   Environment: { set: (environment: "sandbox" | "production") => void };
-  Initialize: (options: { token: string }) => void;
+  Initialize: (options: { token: string; eventCallback?: (event: PaddleCheckoutEvent) => void }) => void;
   Checkout: { open: (options: PaddleCheckoutOptions) => void };
 };
 
@@ -32,6 +34,14 @@ export function getPaddleEnvironment(): "sandbox" | "live" {
 
 let paddleInitialized = false;
 
+// O Paddle registra um único callback por página, então ele lê sempre o
+// manipulador mais recente em vez de ficar preso ao primeiro botão clicado.
+let activeEventHandler: ((event: PaddleCheckoutEvent) => void) | null = null;
+
+export function setCheckoutEventHandler(handler: ((event: PaddleCheckoutEvent) => void) | null) {
+  activeEventHandler = handler;
+}
+
 function initializeWindowPaddle() {
   const paddle = window.Paddle;
   if (!paddle || !clientToken) {
@@ -39,7 +49,12 @@ function initializeWindowPaddle() {
   }
 
   paddle.Environment.set(getPaddleEnvironment() === "sandbox" ? "sandbox" : "production");
-  paddle.Initialize({ token: clientToken });
+  paddle.Initialize({
+    token: clientToken,
+    eventCallback: (event) => {
+      activeEventHandler?.(event);
+    },
+  });
   paddleInitialized = true;
 }
 

@@ -31,3 +31,6 @@ use the editor.
 
 ## Payments
 - Use Lovable Payments with Paddle for the photo-package checkout and resolve the configured price ID on the server before opening checkout; the user chose this setup instead of the previous PayPal integration.
+
+## Photo delivery
+- Serve paid photographs from a private storage bucket through short-lived signed URLs, and grant access only after the provider confirms the payment; the webhook keeps the purchase and subscription records current.

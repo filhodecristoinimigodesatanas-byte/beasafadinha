@@ -15,8 +15,14 @@
 - [x] Remover o código e a conexão antiga do PayPal.
 - [x] Adicionar a compra na página /fotos: criação e confirmação do pagamento no servidor.
 - [x] Destacar a compra no topo do produto e substituir o PayPal pelo novo checkout.
-- [ ] Definir a entrega após a compra (aguarda resposta do usuário).
+- [x] Verificar a identidade e ativar os pagamentos reais.
+
+## Entrega após a compra
+- [x] Definir a entrega: acesso ao download logo após o pagamento (resposta do usuário).
+- [x] Guardar compras, assinaturas e arquivos do pacote no banco.
+- [x] Criar a galeria privada e colocar a primeira fotografia nela.
+- [x] Cadastrar a assinatura de R$ 29,00 por mês (resposta do usuário).
+- [x] Liberar os downloads na página de confirmação para quem pagou.
+- [x] Registrar assinaturas e manter o acesso enquanto o período pago estiver ativo.
 - [ ] Testar uma compra completa no ambiente de teste.
-- [ ] Receber os arquivos reais que serão entregues ao comprador (aguarda o usuário).
-- [ ] Verificar a identidade e ativar os pagamentos reais.
-- [ ] Guardar um registro das vendas (precisa de um banco de dados; ainda não decidido).
+- [ ] Receber as fotografias reais que serão entregues ao comprador (aguarda o usuário).

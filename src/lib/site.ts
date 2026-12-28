@@ -21,6 +21,16 @@ export type Price = {
   label: string;
 };
 
+export type SubscriptionPlan = {
+  /** Identificador do preço recorrente no provedor de pagamentos. */
+  priceId: string;
+  value: string;
+  currency: string;
+  label: string;
+  /** Como o intervalo aparece na tela. */
+  interval: string;
+};
+
 export type Site = {
   name: string;
   /** Nome usado na identidade do site. */
@@ -33,6 +43,7 @@ export type Site = {
   price: Price;
   /** Identificador do preço no provedor de pagamentos. */
   priceId: string;
+  subscription: SubscriptionPlan;
   /** Imagem de capa do pacote de fotografias. */
   cover: Photo;
   photos: Photo[];
@@ -53,6 +64,13 @@ export const site: Site = {
     label: "R$ 50,00",
   },
   priceId: "pacote_fotografias_florais_unico",
+  subscription: {
+    priceId: "assinatura_fotografias_mensal",
+    value: "29.00",
+    currency: "BRL",
+    label: "R$ 29,00",
+    interval: "por mês",
+  },
   cover: {
     src: florCover.url,
     alt: "Flor rosa em destaque, capa do pacote de fotografias",

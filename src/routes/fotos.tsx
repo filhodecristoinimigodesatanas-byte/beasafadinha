@@ -12,12 +12,12 @@ export const Route = createFileRoute("/fotos")({
       {
         name: "description",
         content:
-          "Fotografias florais de Bea Pereira: rosas da horta, pétalas, cores e detalhes naturais. Pacote de fotografias por R$ 50,00 com pagamento único.",
+          "Fotografias florais de Bea Pereira: rosas da horta, pétalas, cores e detalhes naturais. Pacote por R$ 50,00 ou assinatura por R$ 29,00 por mês.",
       },
       { property: "og:title", content: "Fotografias de rosas — Bea Pereira" },
       {
         property: "og:description",
-        content: "Fotografias de rosas e seus detalhes naturais. Pacote por R$ 50,00.",
+        content: "Fotografias de rosas e seus detalhes naturais. Pacote por R$ 50,00 ou assinatura por R$ 29,00 por mês.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
@@ -41,7 +41,7 @@ function Fotos() {
               </p>
             </div>
             <p className="shrink-0 text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Compra única · Sem assinatura
+              Compra única ou assinatura mensal
             </p>
           </div>
         </Reveal>
@@ -67,7 +67,7 @@ function Fotos() {
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Pagamento único. Não é assinatura: você paga uma vez e o pacote é seu.
+                Pague uma vez pelo pacote ou assine todo mês para continuar recebendo as fotografias.
               </p>
 
               <div className="mt-5 border border-primary/25 bg-background/70 p-4 sm:p-5">
@@ -77,7 +77,7 @@ function Fotos() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-medium">Escolha como pagar</p>
-                    <p className="mt-1 text-xs text-muted-foreground">Pagamento online, sem assinatura</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Pagamento avulso ou assinatura mensal</p>
                   </div>
                 </div>
 
@@ -95,8 +95,7 @@ function Fotos() {
         {site.photos.length === 0 ? (
           <Reveal>
             <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-              As fotografias de rosas ainda não foram publicadas. Elas serão entregues após a confirmação do pagamento.
-            </p>
+              As fotografias de rosas ainda não foram publicadas. Elas serão entregues após a confirmação do pagamento.            </p>
           </Reveal>
         ) : (
           <Reveal>

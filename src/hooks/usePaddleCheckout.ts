@@ -1,23 +1,40 @@
 import { useState } from "react";
 
-import { getPaddlePriceId, initializePaddle } from "@/lib/paddle";
+import { getPaddleEnvironment, getPaddlePriceId, initializePaddle, setCheckoutEventHandler } from "@/lib/paddle";
+import { confirmPaddlePayment } from "@/lib/payments.functions";
 
 type OpenCheckoutOptions = {
   priceId: string;
   quantity: number;
   successUrl: string;
+  customerEmail: string;
+  accessToken: string;
 };
 
 export function usePaddleCheckout() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const openCheckout = async ({ priceId, quantity, successUrl }: OpenCheckoutOptions) => {
+  const openCheckout = async ({ priceId, quantity, successUrl, customerEmail, accessToken }: OpenCheckoutOptions) => {
     setLoading(true);
     setError("");
 
     try {
       await initializePaddle();
+
+      setCheckoutEventHandler((event) => {
+        const transactionId = event.data?.transaction_id;
+        if (event.name !== "checkout.completed" || !transactionId) {
+          return;
+        }
+
+        void confirmPaddlePayment({
+          data: { transactionId, token: accessToken, environment: getPaddleEnvironment() },
+        }).catch((confirmError) => {
+          console.error(confirmError);
+        });
+      });
+
       const paddlePriceId = await getPaddlePriceId(priceId);
       const paddle = window.Paddle;
       if (!paddle) {
@@ -26,6 +43,8 @@ export function usePaddleCheckout() {
 
       paddle.Checkout.open({
         items: [{ priceId: paddlePriceId, quantity }],
+        customer: { email: customerEmail },
+        customData: { email: customerEmail, token: accessToken },
         settings: {
           displayMode: "overlay",
           successUrl,
