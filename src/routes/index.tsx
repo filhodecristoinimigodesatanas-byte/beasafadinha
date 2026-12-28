@@ -6,16 +6,16 @@ import { site } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bea Pereira — Fotografia autoral e editorial" },
+      { title: "Bea Pereira — Rosas e fotografia floral" },
       {
         name: "description",
         content:
-          "Site oficial de Bea Pereira: fotografia autoral, editorial e bastidores das produções.",
+          "Rosas da horta de Bea Pereira: conheça o espaço dedicado às flores e à venda de fotografias florais.",
       },
-      { property: "og:title", content: "Bea Pereira — Fotografia autoral e editorial" },
+      { property: "og:title", content: "Bea Pereira — Rosas e fotografia floral" },
       {
         property: "og:description",
-        content: "Fotografia autoral, editorial e bastidores das produções.",
+        content: "Rosas, pétalas e cores em um espaço dedicado à fotografia floral.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
@@ -34,8 +34,8 @@ function Index() {
             {site.name} · {site.role}
           </p>
           <h1 className="text-display mt-6 text-5xl leading-[0.98] sm:text-7xl">
-            Fotografia
-            <span className="block text-primary">autoral.</span>
+            Rosas
+            <span className="block text-primary">em foco.</span>
           </h1>
           <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             {site.intro}
@@ -44,7 +44,7 @@ function Index() {
             to="/fotos"
             className="mt-10 inline-flex items-center justify-center bg-primary px-9 py-4 text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Fotos
+            Fotos de rosas
           </Link>
         </Reveal>
       </div>

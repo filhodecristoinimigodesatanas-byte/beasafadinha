@@ -1,8 +1,11 @@
 # Roadmap
 
-## Pedido atual
-- [x] Tirar o tom sensual dos textos e o 🔞 das telas.
-- [x] Criar o botão "Fotos" no Início.
-- [x] Manter o aviso de idade na entrada (resposta do usuário).
-- [x] Criar a página /fotos e fazer o botão abrir essa página.
-- [x] Conferir no navegador e rodar os testes (8 testes passaram).
+## Revisão para fotografia floral
+- [x] Atualizar as instruções e os textos para rosas e fotografias florais.
+- [x] Remover a abertura e a confirmação de idade.
+- [x] Manter o estilo visual e a navegação simples.
+- [x] Conferir no navegador o Início, a galeria, os títulos e a visualização no celular; 2 testes passaram.
+- [ ] Receber as fotografias reais das rosas (aguarda o usuário).
+
+## Fora desta revisão
+- O pagamento ainda não foi configurado; nenhuma venda é apresentada como disponível.

@@ -12,7 +12,7 @@ export type Photo = {
 
 export type Site = {
   name: string;
-  /** Marca usada na entrada de idade, hoje fora do ar. */
+  /** Nome usado na identidade do site. */
   mark: string;
   role: string;
   city: string;
@@ -25,11 +25,11 @@ export type Site = {
 export const site: Site = {
   name: "Bea Pereira",
   mark: "Bea Pereira",
-  role: "Modelo fotográfica",
+  role: "Fotografia floral",
   city: "São Paulo, Brasil",
-  tagline: "Fotografia autoral e editorial.",
+  tagline: "Rosas em foco.",
   intro:
-    "Um espaço próprio para reunir meu trabalho: ensaios editoriais, retratos e bastidores das produções. Tudo feito com direção, roteiro e cuidado.",
+    "A beleza das rosas da minha horta em fotografias: pétalas, cores e detalhes vistos de perto. Um espaço dedicado às flores e à venda de fotografias florais.",
   email: "contato@beapereira.com.br",
   photos: [],
 };

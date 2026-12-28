@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AgeGate } from "@/components/site/AgeGate";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -79,18 +78,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bea Pereira — Fotografia autoral e editorial" },
+      { title: "Bea Pereira — Rosas e fotografia floral" },
       {
         name: "description",
         content:
-          "Site oficial da modelo Bea Pereira: ensaios editoriais, retratos e bastidores das produções.",
+          "Rosas da horta de Bea Pereira e fotografias florais: pétalas, cores e detalhes naturais.",
       },
       { name: "author", content: "Bea Pereira" },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Bea Pereira — Fotografia autoral e editorial" },
+      { property: "og:title", content: "Bea Pereira — Rosas e fotografia floral" },
       {
         property: "og:description",
-        content: "Fotografia autoral, editorial e bastidores das produções.",
+        content: "Um espaço dedicado às rosas e à fotografia floral.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
@@ -132,12 +131,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AgeGate>
-        <SiteShell>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </SiteShell>
-      </AgeGate>
+      <SiteShell>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </SiteShell>
       <Toaster position="bottom-center" richColors />
     </QueryClientProvider>
   );

@@ -2,7 +2,7 @@
 
 # Estrela-guia
 
-Visitantes conhecem a modelo e veem suas fotografias.
+Visitantes conhecem rosas e encontram fotografias florais para comprar.
 
 ## Métrica
 
