@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Payments
+- Use Lovable Payments with Paddle for the photo-package checkout and resolve the configured price ID on the server before opening checkout; the user chose this setup instead of the previous PayPal integration.

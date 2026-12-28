@@ -12,6 +12,7 @@
 - [x] Conectar o novo sistema de pagamentos em ambiente de teste.
 - [x] Confirmar o preço: R$ 50,00 (resposta do usuário).
 - [x] Cadastrar o pacote de fotografias florais por R$ 50,00 no provedor.
+- [x] Remover o código e a conexão antiga do PayPal.
 - [x] Adicionar a compra na página /fotos: criação e confirmação do pagamento no servidor.
 - [x] Destacar a compra no topo do produto e substituir o PayPal pelo novo checkout.
 - [ ] Definir a entrega após a compra (aguarda resposta do usuário).
