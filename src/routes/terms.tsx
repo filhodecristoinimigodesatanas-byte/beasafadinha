@@ -59,26 +59,18 @@ function TermsPage() {
         </p>
         <p>
           Depois da confirmação do pagamento, o pacote avulso libera o download das fotografias incluídas. A
-          assinatura mantém o acesso enquanto o período pago estiver ativo e é cobrada mensalmente até o
-          cancelamento.
+          opção mensal libera um mês de acesso por pagamento, com renovação manual por {site.subscription.label}.
+          Não há cobrança automática. Uma renovação antecipada acrescenta um mês ao período já pago.
         </p>
       </LegalSection>
 
       <LegalSection title="Pagamentos e cancelamento">
         <p>
-          Para as regras de pagamento, cobrança, impostos, cancelamento e reembolso, consulte também os{" "}
-          <a
-            href="https://www.paddle.com/legal/checkout-buyer-terms"
-            target="_blank"
-            rel="noreferrer"
-            className="text-primary underline underline-offset-4"
-          >
-            Termos do Comprador da Paddle
-          </a>
-          . O cancelamento da assinatura interrompe as cobranças futuras, e o acesso permanece até o fim do período
-          já pago.
+          Os pagamentos são feitos no checkout do Mercado Pago. Bea Pereira continua responsável pela oferta,
+          entrega e suporte das fotografias. As formas de pagamento disponíveis são apresentadas pelo Mercado Pago.
+          Para encerrar o acesso mensal, basta não renovar; o acesso permanece até o fim do período já pago.
         </p>
-        <p>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p>
+        <p>O acesso só é liberado após a confirmação do pagamento. Um reembolso ou contestação confirmada pode revogar o acesso correspondente.</p>
       </LegalSection>
 
       <LegalSection title="Uso permitido">

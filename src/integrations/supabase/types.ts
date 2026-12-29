@@ -179,7 +179,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      confirm_mercado_pago_access: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_order_id: string
+          p_payment_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

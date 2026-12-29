@@ -14,7 +14,7 @@ export const Route = createFileRoute("/refund-policy")({
       { property: "og:title", content: "Política de reembolso — Bea Pereira" },
       {
         property: "og:description",
-        content: "Prazo de 30 dias e instruções para solicitar reembolso à Paddle ou a Bea Pereira.",
+        content: "Prazo de 30 dias e instruções para solicitar reembolso a Bea Pereira.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -37,28 +37,19 @@ function RefundPolicyPage() {
         </p>
         <p>
           Para a assinatura, a solicitação pode ser feita em até 30 dias corridos da cobrança correspondente. O
-          cancelamento da assinatura interrompe as cobranças futuras.
+          renovação é manual: não há cobranças futuras se você não renovar.
         </p>
       </LegalSection>
 
       <LegalSection title="Como solicitar">
         <p>
-          Para pedir um reembolso, visite{" "}
-          <a
-            href="https://paddle.net"
-            target="_blank"
-            rel="noreferrer"
-            className="text-primary underline underline-offset-4"
-          >
-            paddle.net
-          </a>{" "}
-          ou escreva para{" "}
+          Para pedir um reembolso, escreva para{" "}
           <a href={`mailto:${site.email}`} className="text-primary underline underline-offset-4">
             {site.email}
           </a>
           . Informe o e-mail usado na compra e, se tiver, o número do pedido ou do recibo.
         </p>
-        <p>Os reembolsos são processados pelo nosso provedor de pagamentos, a Paddle.</p>
+        <p>Bea Pereira analisará o pedido e providenciará o reembolso pelo Mercado Pago. Após um reembolso confirmado, o acesso referente ao pagamento será revogado.</p>
       </LegalSection>
 
       <LegalSection title="Ajuda com sua compra">

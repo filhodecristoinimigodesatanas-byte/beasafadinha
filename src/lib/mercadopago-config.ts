@@ -16,6 +16,8 @@ export function getMercadoPagoBackOrigin(browserOrigin: string): string {
 }
 
 export function getMercadoPagoNotificationUrl(isDevelopment: boolean): string {
-  const origin = isDevelopment ? PREVIEW_WEBHOOK_ORIGIN : PUBLISHED_ORIGIN;
+  const origin = isDevelopment
+    ? PREVIEW_WEBHOOK_ORIGIN
+    : "https://project--acef9f82-5c50-4dd1-8b3e-ef1d9a5a4bf6.lovable.app";
   return `${origin}/api/public/mercadopago-webhook`;
 }

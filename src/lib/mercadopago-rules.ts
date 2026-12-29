@@ -22,7 +22,7 @@ export function isApprovedMercadoPagoPayment(
     return false;
   }
 
-  const paidAmount = payment.transaction_details?.total_paid_amount ?? payment.transaction_amount;
+  const paidAmount = payment.transaction_amount;
   return (
     typeof paidAmount === "number" &&
     Number.isFinite(paidAmount) &&

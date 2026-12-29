@@ -1,5 +1,14 @@
 # Roadmap
 
+## Troca para Mercado Pago
+- [x] Conectar o Mercado Pago e confirmar que a conta usa BRL.
+- [x] Guardar pedidos e períodos de acesso mensal no Lovable Cloud.
+- [ ] Substituir o checkout e confirmar valor, moeda e pagamento antes da entrega.
+- [ ] Manter R$ 50,00 na compra única e R$ 29,00 por mês na renovação manual, sem cobrança automática.
+- [ ] Atualizar as páginas legais e remover o código ativo do Paddle.
+- [ ] Conferir testes, navegador e revisão de segurança.
+- [ ] Confirmar uma compra completa com o usuário (não criar cobranças reais para teste).
+
 ## Revisão para fotografia floral
 - [x] Atualizar as instruções e os textos para rosas e fotografias florais.
 - [x] Remover a abertura e a confirmação de idade.

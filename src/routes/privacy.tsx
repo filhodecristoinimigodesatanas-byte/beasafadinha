@@ -53,13 +53,14 @@ function PrivacyPage() {
           execução do contrato, o cumprimento de obrigações legais e o legítimo interesse em operar e proteger o
           site, conforme o caso.
         </p>
-        <p>Os dados do pagamento são processados pela Paddle durante o checkout.</p>
+        <p>O pagamento ocorre no checkout do Mercado Pago; este site não solicita os dados do seu cartão em campos próprios.</p>
       </LegalSection>
 
       <LegalSection title="Com quem os dados são compartilhados">
         <p>
-          A Paddle atua como Merchant of Record e recebe os dados necessários para a venda, a gestão da assinatura,
-          os pagamentos, o cumprimento de obrigações fiscais e a emissão de faturas.
+          Enviamos ao Mercado Pago o e-mail informado, a descrição e o valor do produto e o identificador do pedido
+          para abrir o checkout. Consulte a política de privacidade apresentada pelo Mercado Pago para conhecer
+          as regras aplicáveis ao tratamento de dados por esse serviço.
         </p>
         <p>
           A Lovable fornece hospedagem e estatísticas de visitantes. Também podemos compartilhar dados com

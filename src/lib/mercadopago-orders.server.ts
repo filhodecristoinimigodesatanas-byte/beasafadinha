@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getMercadoPagoBackOrigin, getMercadoPagoNotificationUrl } from "@/lib/mercadopago-config";
-import { getNextMonthlyAccess, isApprovedMercadoPagoPayment } from "@/lib/mercadopago-rules";
+import { isApprovedMercadoPagoPayment } from "@/lib/mercadopago-rules";
 import { MercadoPagoError, mercadoPago } from "@/lib/mercadopago.server";
 import { site } from "@/lib/site";
 
@@ -118,11 +118,13 @@ export async function createMercadoPagoOrder(input: {
 
     return { orderId: order.id, checkoutUrl: preference.init_point };
   } catch (checkoutError) {
-    await supabaseAdmin
-      .from("mercado_pago_orders")
-      .update({ status: "failed", updated_at: new Date().toISOString() })
-      .eq("id", order.id)
-      .eq("status", "pending");
+    if (checkoutError instanceof MercadoPagoError && checkoutError.status >= 400 && checkoutError.status < 500) {
+      await supabaseAdmin
+        .from("mercado_pago_orders")
+        .update({ status: "failed", updated_at: new Date().toISOString() })
+        .eq("id", order.id)
+        .eq("status", "pending");
+    }
     throw checkoutError;
   }
 }
@@ -178,45 +180,18 @@ export async function confirmMercadoPagoPayment(paymentId: string): Promise<bool
     return false;
   }
 
-  let accessUntil: string | null = null;
-  if (order.order_type === "subscription") {
-    const { data: previousOrders, error: previousError } = await supabaseAdmin
-      .from("mercado_pago_orders")
-      .select("access_until")
-      .eq("access_token", order.access_token)
-      .eq("order_type", "subscription")
-      .eq("status", "paid")
-      .order("access_until", { ascending: false })
-      .limit(1);
-
-    if (previousError) {
-      throw previousError;
-    }
-
-    accessUntil = getNextMonthlyAccess(previousOrders?.[0]?.access_until ?? null);
-  }
-
-  const { data: updated, error: updateError } = await supabaseAdmin
-    .from("mercado_pago_orders")
-    .update({
-      status: "paid",
-      mp_payment_id: providerPaymentId,
-      access_until: accessUntil,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", order.id)
-    .eq("status", "pending")
-    .select("id");
+  const { data: updated, error: updateError } = await supabaseAdmin.rpc("confirm_mercado_pago_access", {
+    p_order_id: order.id,
+    p_payment_id: providerPaymentId,
+    p_amount: payment.transaction_amount ?? 0,
+    p_currency: payment.currency_id ?? "",
+  });
 
   if (updateError) {
     throw updateError;
   }
 
-  if (updated && updated.length > 0) {
-    return true;
-  }
-
-  return order.status === "paid" && order.mp_payment_id === providerPaymentId;
+  return updated === true;
 }
 
 export async function confirmMercadoPagoOrder(
@@ -229,7 +204,7 @@ export async function confirmMercadoPagoOrder(
 
   const { data: order, error } = await supabaseAdmin
     .from("mercado_pago_orders")
-    .select("id, status, order_type, access_until")
+    .select("id, status, order_type, access_until, mp_payment_id")
     .eq("id", orderId)
     .eq("access_token", token)
     .maybeSingle();
@@ -242,8 +217,9 @@ export async function confirmMercadoPagoOrder(
   }
 
   const orderType: MercadoPagoCheckoutKind = order.order_type === "subscription" ? "subscription" : "purchase";
-  if (order.status === "paid") {
-    return { confirmed: true, accessUntil: order.access_until, orderType };
+  if (order.status === "paid" && order.mp_payment_id) {
+    const stillPaid = await confirmMercadoPagoPayment(order.mp_payment_id);
+    return { confirmed: stillPaid, accessUntil: stillPaid ? order.access_until : null, orderType };
   }
 
   const search = await mercadoPago<MercadoPagoPaymentSearch>(

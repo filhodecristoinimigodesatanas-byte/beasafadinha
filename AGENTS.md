@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Payments
-- Use Lovable Payments with Paddle for the photo-package checkout and resolve the configured price ID on the server before opening checkout; the user chose this setup instead of the previous PayPal integration.
+- Use the gateway-backed Mercado Pago connector for Checkout Pro, taking amounts from server-side product configuration and confirming payment amounts and currency before granting access; the user replaced Paddle and chose manual monthly renewal.
 
 ## Photo delivery
 - Serve paid photographs from a private storage bucket through short-lived signed URLs, and grant access only after the provider confirms the payment; the webhook keeps the purchase and subscription records current.

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CreditCard, LockKeyhole } from "lucide-react";
 
-import { PaddlePurchase } from "@/components/site/PaddlePurchase";
+import { MercadoPagoPurchase } from "@/components/site/MercadoPagoPurchase";
 import { Reveal } from "@/components/site/Reveal";
 import { site } from "@/lib/site";
 
@@ -41,7 +41,7 @@ function Fotos() {
               </p>
             </div>
             <p className="shrink-0 text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Compra única ou assinatura mensal
+              Compra única ou acesso mensal
             </p>
           </div>
         </Reveal>
@@ -67,7 +67,7 @@ function Fotos() {
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Pague uma vez pelo pacote ou assine todo mês para continuar recebendo as fotografias.
+                Pague uma vez pelo pacote ou renove seu acesso por um mês, sem cobrança automática.
               </p>
 
               <div className="mt-5 border border-primary/25 bg-background/70 p-4 sm:p-5">
@@ -77,11 +77,11 @@ function Fotos() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-medium">Escolha como pagar</p>
-                    <p className="mt-1 text-xs text-muted-foreground">Pagamento avulso ou assinatura mensal</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Mercado Pago · compra avulsa ou renovação mensal</p>
                   </div>
                 </div>
 
-                <PaddlePurchase />
+                <MercadoPagoPurchase />
 
                 <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                   <LockKeyhole className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />

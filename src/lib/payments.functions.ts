@@ -70,23 +70,32 @@ export const getPhotoAccess = createServerFn({ method: "POST" })
       .eq("access_token", data.token)
       .in("status", ["active", "trialing"]);
 
-    const { data: mercadoPagoOrders } = await supabaseAdmin
+    const { data: mercadoPagoPurchases } = await supabaseAdmin
       .from("mercado_pago_orders")
-      .select("id, order_type, access_until")
+      .select("id")
       .eq("access_token", data.token)
-      .eq("status", "paid");
+      .eq("status", "paid")
+      .eq("order_type", "purchase")
+      .limit(1);
 
-    const mercadoPagoPurchases = (mercadoPagoOrders ?? []).flatMap((order) =>
-      order.order_type === "purchase" ? [{ id: order.id }] : [],
-    );
-    const mercadoPagoSubscriptions = (mercadoPagoOrders ?? []).flatMap((order) =>
-      order.order_type === "subscription" && order.access_until
+    const { data: mercadoPagoMonthlyOrders } = await supabaseAdmin
+      .from("mercado_pago_orders")
+      .select("id, access_until")
+      .eq("access_token", data.token)
+      .eq("status", "paid")
+      .eq("order_type", "subscription")
+      .gt("access_until", new Date().toISOString())
+      .order("access_until", { ascending: false })
+      .limit(1);
+
+    const mercadoPagoSubscriptions = (mercadoPagoMonthlyOrders ?? []).flatMap((order) =>
+      order.access_until
         ? [{ id: order.id, current_period_end: order.access_until }]
         : [],
     );
 
     const hasAccess = hasActiveAccess(
-      [...(purchases ?? []), ...mercadoPagoPurchases],
+      [...(purchases ?? []), ...(mercadoPagoPurchases ?? [])],
       [...(subscriptions ?? []), ...mercadoPagoSubscriptions],
     );
 
