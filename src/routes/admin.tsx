@@ -213,7 +213,7 @@ function AdminPage() {
         )}
 
         {tab === "orders" && dashboard && (
-          <section><h2 className="text-display mb-4 text-2xl">Todas as compras</h2><OrdersTable orders={dashboard.orders} /></section>
+          <section><h2 className="text-display mb-4 text-2xl">Pedidos recentes (até 100)</h2><OrdersTable orders={dashboard.orders} /></section>
         )}
 
         {tab === "photos" && (
