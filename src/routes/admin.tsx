@@ -23,7 +23,7 @@ function money(amount: number, currency = "BRL") {
 }
 
 function AdminPage() {
-  const [email, setEmail] = useState("beapereira@gmail.com");
+  const [email, setEmail] = useState("cadubpsc@gmail.com");
   const [password, setPassword] = useState("");
   const [signedIn, setSignedIn] = useState(false);
   const [tab, setTab] = useState<Tab>("overview");
