@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const ADMIN_EMAIL = "beapereira@gmail.com";
+const ADMIN_EMAIL = "cadubpsc@gmail.com";
 const BUCKET = "photos";
 
 async function getAdmin() {
