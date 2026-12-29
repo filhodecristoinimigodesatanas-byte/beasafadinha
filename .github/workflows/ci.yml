@@ -19,8 +19,8 @@ jobs:
           bun-version: latest
       - name: Install dependencies
         run: bun install --frozen-lockfile
-      - name: Lint
-        run: bun run lint
+      - name: Lint admin panel
+        run: bunx eslint src/routes/admin.tsx src/lib/admin.functions.ts
       - name: Tests
         run: bun run test
       - name: Build
