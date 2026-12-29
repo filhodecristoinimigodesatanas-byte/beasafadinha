@@ -30,7 +30,7 @@ export const Route = createFileRoute("/api/public/mercadopago-webhook")({
           url.searchParams.get("id") ??
           (payload.data?.id !== undefined ? String(payload.data.id) : "");
 
-        if (!paymentId || !/^\\d+$/.test(paymentId)) {
+        if (!paymentId || !/^\d+$/.test(paymentId)) {
           return new Response("Invalid payment notification", { status: 400 });
         }
 
