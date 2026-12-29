@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const ADMIN_EMAIL = "cadubpsc@gmail.com";
-const BUCKET = "photos";
+const BUCKET = "fotografias";
 
 async function getAdmin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -22,17 +22,32 @@ export const getAdminDashboard = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     assertAdmin(context.claims.email as string | undefined);
     const db = await getAdmin();
-    const { data: orders, error } = await db
-      .from("mercado_pago_orders")
-      .select("id,email,amount,currency,order_type,status,created_at,mp_payment_id")
-      .order("created_at", { ascending: false })
-      .limit(100);
-    if (error) throw new Error("Não foi possível carregar as compras.");
-    const rows = orders ?? [];
-    const paid = rows.filter((order) => order.status === "paid");
+    const pageSize = 1000;
+    const allRows: Array<{
+      id: string;
+      email: string;
+      amount: number | string;
+      currency: string;
+      order_type: string;
+      status: string;
+      created_at: string;
+      mp_payment_id: string | null;
+    }> = [];
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await db
+        .from("mercado_pago_orders")
+        .select("id,email,amount,currency,order_type,status,created_at,mp_payment_id")
+        .order("created_at", { ascending: false })
+        .range(offset, offset + pageSize - 1);
+      if (error) throw new Error("Não foi possível carregar as compras.");
+      const page = data ?? [];
+      allRows.push(...page);
+      if (page.length < pageSize) break;
+    }
+    const paid = allRows.filter((order) => order.status === "paid");
     return {
-      orders: rows,
-      totalOrders: rows.length,
+      orders: allRows.slice(0, 100),
+      totalOrders: allRows.length,
       paidOrders: paid.length,
       revenue: paid.reduce((sum, order) => sum + Number(order.amount || 0), 0),
     };
@@ -75,7 +90,7 @@ export const uploadAdminPhoto = createServerFn({ method: "POST" })
       contentType: data.contentType,
       upsert: false,
     });
-    if (uploadError) throw new Error("Não foi possível enviar a foto. Verifique o bucket privado 'photos' no Supabase.");
+    if (uploadError) throw new Error("Não foi possível enviar a foto. Verifique o bucket privado 'fotografias' no Supabase.");
     const { data: last } = await db.from("photo_files").select("sort_order").order("sort_order", { ascending: false }).limit(1).maybeSingle();
     const { error } = await db.from("photo_files").insert({
       bucket_id: BUCKET,
