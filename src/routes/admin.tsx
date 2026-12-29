@@ -131,8 +131,12 @@ function AdminPage() {
     if (next < 0 || next >= photos.length) return;
     setBusy(true);
     try {
-      await updateAdminPhoto({ data: { id: photos[index].id, sort_order: photos[next].sort_order } });
-      await updateAdminPhoto({ data: { id: photos[next].id, sort_order: photos[index].sort_order } });
+      const currentOrder = photos[index].sort_order;
+      const nextOrder = photos[next].sort_order;
+      const temporaryOrder = Math.max(...photos.map((photo) => photo.sort_order), 0) + 1;
+      await updateAdminPhoto({ data: { id: photos[index].id, sort_order: temporaryOrder } });
+      await updateAdminPhoto({ data: { id: photos[next].id, sort_order: currentOrder } });
+      await updateAdminPhoto({ data: { id: photos[index].id, sort_order: nextOrder } });
       setPhotos(await getAdminPhotos());
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Falha ao reordenar.");
