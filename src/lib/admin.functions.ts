@@ -66,7 +66,8 @@ export const uploadAdminPhoto = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     assertAdmin(context.claims.email as string | undefined);
     const db = await getAdmin();
-    const bytes = Buffer.from(data.base64, "base64");
+    const binary = atob(data.base64);
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     if (!bytes.length || bytes.length > 8 * 1024 * 1024) throw new Error("A imagem deve ter até 8 MB.");
     const safeName = data.fileName.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").slice(-120);
     const path = `${Date.now()}-${crypto.randomUUID()}-${safeName}`;
